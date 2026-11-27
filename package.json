@@ -1,0 +1,17 @@
+{
+  "name": "online-food-delivery-system",
+  "version": "1.0.0",
+  "description": "Online Food Delivery System demonstrating OOP principles (classes, objects, inheritance, polymorphism, encapsulation, collections, and exception handling) with an interactive web UI.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "food-delivery",
+    "oop",
+    "javascript",
+    "web-app"
+  ],
+  "license": "MIT"
+}

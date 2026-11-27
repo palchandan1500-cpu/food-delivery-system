@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraveCraft — Online Food Delivery System</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🍽️</span>
+        <div>
+          <span class="brand-name">CraveCraft</span>
+          <span class="brand-tagline">Online Food Delivery System</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary sections">
+        <button type="button" class="nav-tab is-active" data-view="browse" aria-current="page">
+          Browse &amp; Order
+        </button>
+        <button type="button" class="nav-tab" data-view="orders">
+          Orders <span class="badge-pill" id="orders-count-badge">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="oop">
+          OOP Inspector
+        </button>
+      </nav>
+
+      <div class="header-meta">
+        <div class="loyalty-chip" title="Customer loyalty points">
+          <span aria-hidden="true">⭐</span>
+          <span id="header-points">140 pts</span>
+        </div>
+        <button type="button" class="btn-secondary cart-jump-btn" id="jump-cart-btn">
+          Cart (<span id="header-cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast-region" id="feedback-banner" role="status" aria-live="polite" hidden>
+    <div class="toast-content">
+      <span class="toast-icon" id="feedback-icon" aria-hidden="true">ℹ️</span>
+      <div class="toast-text">
+        <strong id="feedback-title">Notice</strong>
+        <p id="feedback-message"></p>
+      </div>
+    </div>
+    <div class="toast-actions" id="feedback-actions"></div>
+    <button type="button" class="btn-icon" id="feedback-close" aria-label="Dismiss notification">✕</button>
+  </div>
+
+  <main id="main-content" class="app-shell">
+    <!-- VIEW 1: BROWSE & ORDER -->
+    <section id="view-browse" class="view-panel browse-layout" aria-labelledby="browse-heading">
+      <div class="catalog-column">
+        <div class="hero-strip">
+          <div>
+            <h1 id="browse-heading">Fresh meals from top local kitchens</h1>
+            <p class="hero-subtitle">
+              Browse restaurants, customize food, beverages &amp; desserts, choose delivery mode, and get an instant itemized bill.
+            </p>
+          </div>
+          <div class="customer-pill-box">
+            <div>
+              <span class="meta-label">Delivering to</span>
+              <strong id="banner-customer-name">Aarav Sharma</strong>
+              <p class="meta-sub" id="banner-customer-address">420 Cedar Grove Apt 4B, Downtown</p>
+            </div>
+            <button type="button" class="btn-outline" id="open-customer-btn">Edit Details</button>
+          </div>
+        </div>
+
+        <search class="filter-bar">
+          <form id="restaurant-search-form" class="search-form">
+            <div class="search-input-wrap">
+              <label for="search-query" class="visually-hidden">Search restaurants or dishes</label>
+              <input
+                type="search"
+                id="search-query"
+                name="query"
+                placeholder="Search restaurants or dishes (e.g., Ramen, Pizza, Lassi)..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+            <label class="toggle-chip" for="open-only-toggle">
+              <input type="checkbox" id="open-only-toggle" name="openOnly">
+              <span>Open now only</span>
+            </label>
+          </form>
+          <div class="cuisine-pills" id="cuisine-filters" role="group" aria-label="Filter by cuisine"></div>
+        </search>
+
+        <section aria-labelledby="restaurants-heading" class="catalog-section">
+          <div class="section-header">
+            <h2 id="restaurants-heading">Restaurants</h2>
+            <span class="section-count" id="restaurant-count-label">5 restaurants</span>
+          </div>
+          <div class="restaurant-grid" id="restaurant-grid"></div>
+        </section>
+
+        <section aria-labelledby="menu-heading" class="catalog-section menu-section">
+          <div class="menu-header-bar">
+            <div>
+              <span class="meta-label" id="selected-restaurant-cuisine">Cuisine</span>
+              <h2 id="menu-heading">Select a Restaurant</h2>
+              <p class="meta-sub" id="selected-restaurant-meta"></p>
+            </div>
+            <div class="category-tabs" id="menu-category-tabs" role="group" aria-label="Filter menu by category"></div>
+          </div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </section>
+      </div>
+
+      <!-- CART & CHECKOUT SIDEBAR -->
+      <aside class="checkout-sidebar" id="checkout-sidebar" aria-labelledby="cart-heading">
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">
+            <h2 id="cart-heading">Your Order Cart</h2>
+            <button type="button" class="btn-text" id="clear-cart-btn">Clear</button>
+          </div>
+
+          <p class="cart-restaurant-tag" id="cart-restaurant-label">No restaurant selected yet</p>
+
+          <ul class="cart-list" id="cart-list" aria-label="Selected food items"></ul>
+
+          <form id="checkout-form" novalidate>
+            <fieldset class="delivery-fieldset">
+              <legend>Delivery Option (Polymorphic)</legend>
+              <div class="delivery-options">
+                <label class="radio-card">
+                  <input type="radio" name="deliveryMode" value="standard" checked>
+                  <span>
+                    <strong>Standard Delivery</strong>
+                    <small>Free over $45 • Est. 25-40 mins</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deliveryMode" value="express">
+                  <span>
+                    <strong>Express Priority</strong>
+                    <small>Faster courier • Priority prep</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deliveryMode" value="scheduled">
+                  <span>
+                    <strong>Scheduled Slot</strong>
+                    <small>Low flat fee ($1.99, free $40+)</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deliveryMode" value="pickup">
+                  <span>
+                    <strong>Self Pickup</strong>
+                    <small>$0 delivery fee • Counter pickup</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field" id="scheduled-slot-group" hidden>
+              <label for="scheduled-slot">Preferred Time Window</label>
+              <select id="scheduled-slot" name="scheduledSlot">
+                <option value="Today, 6:30 PM - 7:00 PM">Today, 6:30 PM - 7:00 PM</option>
+                <option value="Today, 7:30 PM - 8:00 PM">Today, 7:30 PM - 8:00 PM</option>
+                <option value="Today, 8:30 PM - 9:00 PM">Today, 8:30 PM - 9:00 PM</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="delivery-instructions">Delivery / Kitchen Instructions</label>
+              <input
+                type="text"
+                id="delivery-instructions"
+                name="instructions"
+                placeholder="e.g., Ring bell twice, leave at porch"
+                maxlength="120"
+              >
+            </div>
+
+            <div class="promo-row">
+              <div class="field promo-field">
+                <label for="promo-code">Promo Code (Try SAVE10 or FEAST5)</label>
+                <input
+                  type="text"
+                  id="promo-code"
+                  name="promoCode"
+                  placeholder="SAVE10"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                >
+              </div>
+              <button type="button" class="btn-secondary promo-apply-btn" id="apply-promo-btn">Apply</button>
+            </div>
+            <p class="hint" id="promo-status-text"></p>
+
+            <label class="checkbox-inline" for="redeem-points-toggle">
+              <input type="checkbox" id="redeem-points-toggle" name="redeemPoints">
+              <span id="redeem-points-label">Redeem 100 pts for $5.00 off</span>
+            </label>
+
+            <dl class="bill-breakdown" aria-label="Bill calculation summary">
+              <div class="bill-row">
+                <dt>Subtotal</dt>
+                <dd id="bill-subtotal">$0.00</dd>
+              </div>
+              <div class="bill-row">
+                <dt>Discount</dt>
+                <dd id="bill-discount">-$0.00</dd>
+              </div>
+              <div class="bill-row">
+                <dt>Tax (8%)</dt>
+                <dd id="bill-tax">$0.00</dd>
+              </div>
+              <div class="bill-row">
+                <dt>Delivery (<span id="bill-delivery-mode">Standard</span>)</dt>
+                <dd id="bill-delivery-fee">$0.00</dd>
+              </div>
+              <div class="bill-row">
+                <dt>Estimated Arrival</dt>
+                <dd id="bill-eta">—</dd>
+              </div>
+              <div class="bill-row bill-total">
+                <dt>Total Bill</dt>
+                <dd id="bill-total">$0.00</dd>
+              </div>
+            </dl>
+
+            <button type="submit" class="btn-primary btn-full" id="place-order-btn">
+              Place Order &amp; Generate Summary
+            </button>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: ORDERS & TRACKING -->
+    <section id="view-orders" class="view-panel" aria-labelledby="orders-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="orders-heading">Orders &amp; Delivery Tracking</h1>
+          <p class="meta-sub">Track order status transitions, inspect itemized summaries, or test invalid transition exceptions.</p>
+        </div>
+      </div>
+      <div id="orders-list" class="orders-grid"></div>
+    </section>
+
+    <!-- VIEW 3: OOP INSPECTOR -->
+    <section id="view-oop" class="view-panel" aria-labelledby="oop-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="oop-heading">OOP Architecture &amp; Exception Handling Inspector</h1>
+          <p class="meta-sub">Live demonstration of Classes, Objects, Inheritance, Polymorphism, Encapsulation, Collections, and Exception Handling.</p>
+        </div>
+      </div>
+
+      <div class="oop-concepts-grid">
+        <article class="oop-card">
+          <h3>1. Classes &amp; Objects</h3>
+          <p><code>Person</code>, <code>Customer</code>, <code>Restaurant</code>, <code>Menu</code>, <code>MenuItem</code>, <code>OrderItem</code>, <code>Order</code>, and <code>FoodDeliverySystem</code> instantiated at runtime.</p>
+        </article>
+        <article class="oop-card">
+          <h3>2. Inheritance</h3>
+          <p><code>Customer extends Person</code>; <code>FoodItem</code>, <code>BeverageItem</code>, and <code>DessertItem</code> extend <code>MenuItem</code>; <code>StandardDelivery</code>, <code>ExpressDelivery</code>, <code>ScheduledDelivery</code> &amp; <code>SelfPickup</code> extend <code>DeliveryOption</code>.</p>
+        </article>
+        <article class="oop-card">
+          <h3>3. Polymorphism</h3>
+          <p><code>item.calculatePrice(qty, opts)</code> and <code>delivery.calculateFee(subtotal)</code> behave differently per subclass through one uniform interface.</p>
+        </article>
+        <article class="oop-card">
+          <h3>4. Encapsulation</h3>
+          <p>ES2022 private fields (<code>#name</code>, <code>#phone</code>, <code>#items</code>, <code>#status</code>) protected behind validated getters/setters.</p>
+        </article>
+        <article class="oop-card">
+          <h3>5. Collections</h3>
+          <p><code>Map</code> for restaurants, customers, menus, cart lines &amp; orders; <code>Set</code> for unique cuisines and menu categories; <code>Array</code> for status history.</p>
+        </article>
+        <article class="oop-card">
+          <h3>6. Exception Handling</h3>
+          <p>Custom hierarchy extending <code>DeliverySystemError</code>: <code>ValidationError</code>, <code>RestaurantClosedError</code>, <code>MenuItemUnavailableError</code>, <code>EmptyOrderError</code>, <code>RestaurantMismatchError</code>, <code>InvalidOrderTransitionError</code>.</p>
+        </article>
+      </div>
+
+      <div class="oop-demo-box">
+        <div>
+          <h2>Trigger Live Exception Demos</h2>
+          <p class="meta-sub">Click any button below to invoke real domain logic and watch the caught exception in action.</p>
+        </div>
+        <div class="oop-demo-buttons">
+          <button type="button" class="btn-outline" data-demo-error="empty">Test EmptyOrderError</button>
+          <button type="button" class="btn-outline" data-demo-error="closed">Test RestaurantClosedError</button>
+          <button type="button" class="btn-outline" data-demo-error="unavailable">Test MenuItemUnavailableError</button>
+          <button type="button" class="btn-outline" data-demo-error="validation">Test ValidationError</button>
+          <button type="button" class="btn-outline" data-demo-error="transition">Test InvalidOrderTransitionError</button>
+        </div>
+      </div>
+
+      <div class="oop-log-panel">
+        <h2>Live Runtime Execution Log</h2>
+        <ul id="oop-log-list" class="oop-log-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOMER DETAILS MODAL DIALOG -->
+  <dialog id="customer-dialog" aria-labelledby="customer-dialog-title" closedby="any">
+    <form id="customer-form" method="dialog" novalidate>
+      <div class="dialog-header">
+        <h1 id="customer-dialog-title">Customer &amp; Delivery Details</h1>
+        <button type="button" class="btn-icon" id="close-customer-dialog" aria-label="Close dialog">✕</button>
+      </div>
+      <p class="meta-sub">Validated via encapsulated <code>Customer</code> setters (throws <code>ValidationError</code> on invalid input).</p>
+
+      <div class="field">
+        <label for="cust-name">Full name <span aria-hidden="true">*</span></label>
+        <span id="cust-name-hint" class="hint">Minimum 2 characters.</span>
+        <input
+          type="text"
+          id="cust-name"
+          name="name"
+          required
+          minlength="2"
+          autocomplete="name"
+          aria-describedby="cust-name-hint"
+          data-error="cust-name-error"
+          autofocus
+        >
+        <div id="cust-name-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Please enter at least 2 characters for your full name.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cust-phone">Phone number <span aria-hidden="true">*</span></label>
+        <span id="cust-phone-hint" class="hint">Format: +1 (555) 234-8910</span>
+        <input
+          type="tel"
+          id="cust-phone"
+          name="phone"
+          required
+          pattern="[+\d\s()\-]{7,18}"
+          autocomplete="tel"
+          aria-describedby="cust-phone-hint"
+          data-error="cust-phone-error"
+        >
+        <div id="cust-phone-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Enter a valid phone number (7–18 digits or phone characters).
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cust-email">Email address <span aria-hidden="true">*</span></label>
+        <span id="cust-email-hint" class="hint">Format: you@example.com</span>
+        <input
+          type="email"
+          id="cust-email"
+          name="email"
+          required
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="cust-email-hint"
+          data-error="cust-email-error"
+        >
+        <div id="cust-email-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Enter an email address in the format you@example.com.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cust-address">Delivery street address <span aria-hidden="true">*</span></label>
+        <span id="cust-address-hint" class="hint">Include apartment/unit number if applicable (min 5 characters).</span>
+        <textarea
+          id="cust-address"
+          name="defaultAddress"
+          required
+          minlength="5"
+          rows="2"
+          autocomplete="street-address"
+          aria-describedby="cust-address-hint"
+          data-error="cust-address-error"
+        ></textarea>
+        <div id="cust-address-error" class="error-msg">
+          <span role="img" aria-label="Error">❌</span> Delivery address must be at least 5 characters long.
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="cancel-customer-dialog">Cancel</button>
+        <button type="submit" class="btn-primary">Save Customer Details</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ORDER SUMMARY RECEIPT MODAL DIALOG -->
+  <dialog id="summary-dialog" aria-labelledby="summary-dialog-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="summary-dialog-title">Order Summary &amp; Receipt</h1>
+      <button type="button" class="btn-icon" id="close-summary-dialog" aria-label="Close summary dialog">✕</button>
+    </div>
+    <div id="summary-dialog-body" class="summary-body"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" id="print-summary-btn">Print Receipt</button>
+      <button type="button" class="btn-primary" id="done-summary-btn">Track Order</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>
