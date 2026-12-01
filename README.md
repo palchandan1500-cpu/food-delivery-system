@@ -166,7 +166,7 @@ Visit: **[https://palchandan1500-cpu.github.io/food-delivery-system/](https://pa
 | **Chandan Pal** | `27631725023` | [@palchandan1500-cpu](https://github.com/palchandan1500-cpu) |
 | **Kunal Das** | `27631725018` | [@kunaldasdreams-create](https://github.com/kunaldasdreams-create) |
 | **Simi Mallick** | `27631725022` | [@Simi-sys](https://github.com/Simi-sys) |
-| **Gourab Pan** | `TBD` | `gourabpan07@gmail.com` |
+| **Gourab Pan** | `27631725020` | [@gourabji](https://github.com/gourabji) |
 | **Raunak Kumar Singh** | `TBD` | `kumarsinghraunak317@gmail.com` |
 
 ---
